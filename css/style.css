@@ -1103,3 +1103,30 @@ body.home.on-lab header nav a.active, body.home.on-lab header nav a:hover { colo
 .clb-new { border-color:#7B2AE7; background:#F1ECFC; color:#7B2AE7; }
 .clb-fmt-cap { font-size:12px; color:#6B6B6B; }
 @media (max-width: 1000px) { .clb-board { grid-template-columns:1fr; } .clb-board .cc-sw-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+
+
+/* ---------- 3b. Social Media (resumo na home) ---------- */
+.home-social {
+    display: grid; grid-template-columns: repeat(4, 1fr); column-gap: var(--gap);
+    align-items: center;
+}
+.home-social-media { grid-column: 1 / 2; margin: 0; }
+.home-social-media video { width: 100%; max-height: 74svh; aspect-ratio: 9 / 16; object-fit: cover; background: #000; }
+.home-social-text { grid-column: 2 / 5; display: flex; flex-direction: column; align-items: flex-start; gap: 18px; padding-left: clamp(0px, 3vw, 48px); }
+.home-social-text .label { margin-bottom: 0; }
+.home-social-text .lead { max-width: 480px; font-size: 0.9rem; }
+.home-social-list { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: 100%; max-width: 680px; counter-reset: sm; }
+.home-social-list li { counter-increment: sm; padding: 14px 14px 16px; background: var(--bg-2); border-top: 2px solid var(--accent); font-size: 0.74rem; line-height: 1.45; color: var(--text-2); }
+.home-social-list li::before { content: "0" counter(sm); display: block; font-size: 1.1rem; font-weight: 300; color: var(--accent); margin-bottom: 6px; }
+.home-social-list strong { display: block; font-size: 0.85rem; font-weight: 500; color: var(--text); margin-bottom: 4px; }
+@media screen and (max-width: 900px) {
+    .home-social { grid-template-columns: 1fr; row-gap: 24px; }
+    .home-social-media, .home-social-text { grid-column: 1 / -1; }
+    .home-social-media video { max-width: 280px; max-height: 60svh; }
+    .home-social-text { padding-left: 0; }
+    .home-social-list { grid-template-columns: 1fr; }
+}
+/* menu no celular: quebra em duas linhas em vez de cortar (Social Media somou um item) */
+@media screen and (max-width: 640px) {
+    nav ul { flex-wrap: wrap; row-gap: 6px; column-gap: 12px; }
+}
