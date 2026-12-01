@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Erica Correia Yabiku — Social Media</title>
+    <link rel="stylesheet" type="text/css" href="./css/style.css?v=17">
+    <link rel="shortcut icon" href="./images/developmenticon.png">
+    <style>
+        /* ---------- Página Social Media (estilos próprios) ---------- */
+        .sm-section {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            column-gap: var(--gap);
+            padding: clamp(40px, 6vw, 72px) 0;
+            border-top: 1px solid var(--line);
+        }
+        .sm-section > .sm-head { grid-column: 1 / 2; }
+        .sm-section > .sm-body { grid-column: 2 / 5; }
+        .sm-head h2 { font-size: 1.15rem; font-weight: 500; letter-spacing: -0.01em; margin-top: 4px; }
+        .sm-body p { font-size: 0.85rem; line-height: 1.6; max-width: 640px; }
+        .sm-body p + p { margin-top: 1em; }
+
+        /* Fases da estratégia */
+        .sm-phases { list-style: none; display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; counter-reset: fase; }
+        .sm-phases li {
+            counter-increment: fase;
+            padding: 16px 14px 18px;
+            background: var(--bg-2);
+            border-top: 2px solid var(--accent);
+            font-size: 0.74rem; line-height: 1.45; color: var(--text-2);
+        }
+        .sm-phases li::before { content: "0" counter(fase); display: block; font-size: 1.4rem; font-weight: 300; color: var(--accent); margin-bottom: 8px; }
+        .sm-phases strong { display: block; font-size: 0.85rem; font-weight: 500; color: var(--text); margin-bottom: 4px; }
+        .sm-phases .when { display: block; font-size: 0.66rem; color: var(--muted); margin-bottom: 8px; }
+
+        /* Calendário */
+        .sm-table-wrap { overflow-x: auto; }
+        .sm-table { width: 100%; border-collapse: collapse; font-size: 0.76rem; line-height: 1.45; }
+        .sm-table th { text-align: left; font-weight: 400; font-size: 0.66rem; color: var(--muted); padding: 0 12px 10px 0; border-bottom: 1px solid var(--line); }
+        .sm-table td { padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+        .sm-table td:first-child { white-space: nowrap; }
+        .sm-tag { display: inline-block; font-size: 0.66rem; padding: 2px 8px; border: 1px solid var(--line); border-radius: 999px; white-space: nowrap; }
+        .sm-tag.reels { border-color: var(--accent); color: var(--accent); }
+
+        /* Identidade */
+        .sm-swatches { display: flex; gap: 12px; margin: 6px 0 22px; }
+        .sm-swatch { width: 64px; }
+        .sm-swatch span { display: block; height: 64px; border: 1px solid var(--line); }
+        .sm-swatch small { display: block; font-size: 0.64rem; color: var(--muted); margin-top: 6px; }
+
+        /* Peça em destaque */
+        .sm-piece { display: grid; grid-template-columns: minmax(0, 320px) 1fr; gap: var(--gap); align-items: start; }
+        .sm-piece video { width: 100%; height: auto; background: #000; }
+        .sm-steps { list-style: none; font-size: 0.78rem; line-height: 1.55; }
+        .sm-steps li { padding: 8px 0; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 74px 1fr; gap: 12px; }
+        .sm-steps li span { color: var(--muted); font-size: 0.7rem; }
+
+        /* Legendas */
+        .sm-captions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+        .sm-caption { background: var(--bg-2); padding: 16px; font-size: 0.78rem; line-height: 1.5; }
+        .sm-caption .label { margin-bottom: 10px; }
+
+        .sm-tools { display: flex; flex-wrap: wrap; gap: 8px; }
+
+        @media screen and (max-width: 900px) {
+            .sm-section { grid-template-columns: 1fr; row-gap: 20px; }
+            .sm-section > .sm-head, .sm-section > .sm-body { grid-column: 1 / -1; }
+            .sm-phases { grid-template-columns: 1fr 1fr; }
+            .sm-captions { grid-template-columns: 1fr; }
+            .sm-piece { grid-template-columns: 1fr; }
+            .sm-piece video { max-width: 360px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <a class="logo" href="./index.html">Erica Y.</a>
+            <span class="clock" id="clock" aria-hidden="true"></span>
+            <nav aria-label="Principal">
+                <ul>
+                    <li><a href="./index.html" data-pt="Início" data-en="Home">Início</a></li>
+                    <li><a href="./sobre.html" data-pt="Sobre" data-en="About">Sobre</a></li>
+                    <li><a href="./projetos.html" data-pt="Projetos" data-en="Projects">Projetos</a></li>
+                    <li><a href="./social.html" class="active" style="white-space:nowrap">Social Media</a></li>
+                    <li><a href="./lab.html" class="nav-lab">ASCII Lab <span class="nav-badge" data-pt="novo" data-en="new">novo</span></a></li>
+                    <li><a href="./contato.html" data-pt="Contato" data-en="Contact">Contato</a></li>
+                </ul>
+            </nav>
+            <div class="controls">
+                <button id="lang-toggle" class="chip" type="button">EN</button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="wrap">
+
+            <!-- Cabeçalho do case -->
+            <section class="page-head">
+                <div class="c-title">
+                    <span class="label">Social Media · Case</span>
+                    <h1 class="display md">Antrosujo</h1>
+                </div>
+                <div class="c-a">
+                    <div class="meta">
+                        <span class="label" data-pt="Cliente" data-en="Client">Cliente</span>
+                        <ul class="lines"><li data-pt="Label de música eletrônica" data-en="Electronic music label">Label de música eletrônica</li></ul>
+                    </div>
+                    <div class="meta">
+                        <span class="label" data-pt="Meu papel" data-en="My role">Meu papel</span>
+                        <ul class="lines">
+                            <li data-pt="Estratégia de conteúdo" data-en="Content strategy">Estratégia de conteúdo</li>
+                            <li data-pt="Calendário editorial" data-en="Editorial calendar">Calendário editorial</li>
+                            <li data-pt="Design e motion" data-en="Design and motion">Design e motion</li>
+                            <li data-pt="Copy e legendas" data-en="Copy and captions">Copy e legendas</li>
+                            <li data-pt="Agendamento e métricas" data-en="Scheduling and metrics">Agendamento e métricas</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="c-b desc">
+                    <span class="label" data-pt="Resumo" data-en="Summary">Resumo</span>
+                    <p data-pt="Planejei e produzi a campanha de divulgação de um evento da label no Instagram: da estratégia e do calendário editorial até as peças em motion, as legendas e o agendamento."
+                       data-en="I planned and produced the Instagram campaign for one of the label's events: from strategy and editorial calendar to motion pieces, captions and scheduling.">Planejei e produzi a campanha de divulgação de um evento da label no Instagram: da estratégia e do calendário editorial até as peças em motion, as legendas e o agendamento.</p>
+                    <p data-pt="O objetivo era gerar expectativa ao longo de três semanas e levar o público do anúncio até o dia do evento."
+                       data-en="The goal was to build anticipation over three weeks and carry the audience from the announcement to the day of the event.">O objetivo era gerar expectativa ao longo de três semanas e levar o público do anúncio até o dia do evento.</p>
+                </div>
+            </section>
+
+            <!-- Estratégia -->
+            <section class="sm-section">
+                <div class="sm-head">
+                    <span class="label">01</span>
+                    <h2 data-pt="Estratégia" data-en="Strategy">Estratégia</h2>
+                </div>
+                <div class="sm-body">
+                    <p data-pt="Dividi a divulgação em cinco fases, revelando uma atração por vez para manter o público voltando ao perfil."
+                       data-en="I split the campaign into five phases, revealing one act at a time to keep the audience coming back to the profile.">Dividi a divulgação em cinco fases, revelando uma atração por vez para manter o público voltando ao perfil.</p>
+                    <ol class="sm-phases" style="margin-top: 24px;">
+                        <li><strong data-pt="Anúncio" data-en="Announcement">Anúncio</strong><span class="when" data-pt="Semana 1" data-en="Week 1">Semana 1</span><span data-pt="Save the date em vídeo e stories de engajamento." data-en="Video save the date and engagement stories.">Save the date em vídeo e stories de engajamento.</span></li>
+                        <li><strong>Line-up</strong><span class="when" data-pt="Semana 2" data-en="Week 2">Semana 2</span><span data-pt="Uma atração por post, com collab entre perfis." data-en="One act per post, with profile collabs.">Uma atração por post, com collab entre perfis.</span></li>
+                        <li><strong data-pt="Serviço" data-en="Info">Serviço</strong><span class="when" data-pt="Semana 3" data-en="Week 3">Semana 3</span><span data-pt="Carrossel com line-up completo e informações." data-en="Carousel with full line-up and details.">Carrossel com line-up completo e informações.</span></li>
+                        <li><strong data-pt="Contagem" data-en="Countdown">Contagem</strong><span class="when" data-pt="Semana 3" data-en="Week 3">Semana 3</span><span data-pt="Reels teaser e post de véspera." data-en="Teaser reel and day-before post.">Reels teaser e post de véspera.</span></li>
+                        <li><strong data-pt="Evento e pós" data-en="Event and after">Evento e pós</strong><span class="when" data-pt="Dia do evento" data-en="Event day">Dia do evento</span><span data-pt="Stories ao vivo e carrossel de agradecimento." data-en="Live stories and a thank-you carousel.">Stories ao vivo e carrossel de agradecimento.</span></li>
+                    </ol>
+                    <p style="margin-top: 24px;" data-pt="Posts de feed às 10h ou às 18h, os picos de engajamento do perfil segundo o Metricool. Stories duas vezes por semana e um reels no mês."
+                       data-en="Feed posts at 10am or 6pm, the profile's engagement peaks according to Metricool. Stories twice a week and one reel per month.">Posts de feed às 10h ou às 18h, os picos de engajamento do perfil segundo o Metricool. Stories duas vezes por semana e um reels no mês.</p>
+                </div>
+            </section>
+
+            <!-- Calendário -->
+            <section class="sm-section">
+                <div class="sm-head">
+                    <span class="label">02</span>
+                    <h2 data-pt="Calendário editorial" data-en="Editorial calendar">Calendário editorial</h2>
+                </div>
+                <div class="sm-body">
+                    <div class="sm-table-wrap">
+                        <table class="sm-table">
+                            <thead>
+                                <tr>
+                                    <th data-pt="Dia" data-en="Day">Dia</th>
+                                    <th data-pt="Formato" data-en="Format">Formato</th>
+                                    <th data-pt="Fase" data-en="Phase">Fase</th>
+                                    <th data-pt="Conteúdo" data-en="Content">Conteúdo</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td data-pt="Semana 1 · ter" data-en="Week 1 · Tue">Semana 1 · ter</td><td><span class="sm-tag reels">Reels</span></td><td data-pt="Anúncio" data-en="Announcement">Anúncio</td><td data-pt="Save the date animado com o logo carregando" data-en="Animated save the date with the logo loading">Save the date animado com o logo carregando</td></tr>
+                                <tr><td data-pt="Semana 1 · qui" data-en="Week 1 · Thu">Semana 1 · qui</td><td><span class="sm-tag">Stories</span></td><td data-pt="Anúncio" data-en="Announcement">Anúncio</td><td data-pt="Repost do anúncio + enquete" data-en="Announcement repost + poll">Repost do anúncio + enquete</td></tr>
+                                <tr><td data-pt="Semana 1 · sáb" data-en="Week 1 · Sat">Semana 1 · sáb</td><td><span class="sm-tag">Stories</span></td><td data-pt="Anúncio" data-en="Announcement">Anúncio</td><td data-pt="Caixinha de perguntas + teaser do line-up" data-en="Question box + line-up teaser">Caixinha de perguntas + teaser do line-up</td></tr>
+                                <tr><td data-pt="Semana 2 · seg" data-en="Week 2 · Mon">Semana 2 · seg</td><td><span class="sm-tag">Feed</span></td><td>Line-up</td><td data-pt="Atração 1" data-en="Act 1">Atração 1</td></tr>
+                                <tr><td data-pt="Semana 2 · qua" data-en="Week 2 · Wed">Semana 2 · qua</td><td><span class="sm-tag">Feed</span></td><td>Line-up</td><td data-pt="Atração 2" data-en="Act 2">Atração 2</td></tr>
+                                <tr><td data-pt="Semana 2 · qui" data-en="Week 2 · Thu">Semana 2 · qui</td><td><span class="sm-tag">Stories</span></td><td>Line-up</td><td data-pt="Recap + terceira atração em mistério" data-en="Recap + third act as a mystery">Recap + terceira atração em mistério</td></tr>
+                                <tr><td data-pt="Semana 2 · sex" data-en="Week 2 · Fri">Semana 2 · sex</td><td><span class="sm-tag">Feed · collab</span></td><td>Line-up</td><td data-pt="Atração 3, em collab com o perfil dela" data-en="Act 3, as a collab with its profile">Atração 3, em collab com o perfil dela</td></tr>
+                                <tr><td data-pt="Semana 2 · sáb" data-en="Week 2 · Sat">Semana 2 · sáb</td><td><span class="sm-tag">Stories</span></td><td>Line-up</td><td data-pt="Line-up completo" data-en="Full line-up">Line-up completo</td></tr>
+                                <tr><td data-pt="Semana 3 · seg" data-en="Week 3 · Mon">Semana 3 · seg</td><td><span class="sm-tag" data-pt="Carrossel" data-en="Carousel">Carrossel</span></td><td data-pt="Serviço" data-en="Info">Serviço</td><td data-pt="Line-up completo, um slide por atração e informações" data-en="Full line-up, one slide per act and details">Line-up completo, um slide por atração e informações</td></tr>
+                                <tr><td data-pt="Semana 3 · qua" data-en="Week 3 · Wed">Semana 3 · qua</td><td><span class="sm-tag reels">Reels</span></td><td data-pt="Contagem" data-en="Countdown">Contagem</td><td data-pt="Teaser com o logo animado e as atrações" data-en="Teaser with the animated logo and the acts">Teaser com o logo animado e as atrações</td></tr>
+                                <tr><td data-pt="Semana 3 · sex" data-en="Week 3 · Fri">Semana 3 · sex</td><td><span class="sm-tag">Feed + Stories</span></td><td data-pt="Contagem" data-en="Countdown">Contagem</td><td data-pt="&quot;É amanhã&quot; + contagem regressiva" data-en="&quot;It's tomorrow&quot; + countdown">"É amanhã" + contagem regressiva</td></tr>
+                                <tr><td data-pt="Dia do evento" data-en="Event day">Dia do evento</td><td><span class="sm-tag">Stories</span></td><td data-pt="Evento" data-en="Event">Evento</td><td data-pt="&quot;É hoje&quot; + bastidores ao vivo" data-en="&quot;It's today&quot; + live behind the scenes">"É hoje" + bastidores ao vivo</td></tr>
+                                <tr><td data-pt="Depois do evento" data-en="After the event">Depois do evento</td><td><span class="sm-tag" data-pt="Carrossel" data-en="Carousel">Carrossel</span></td><td data-pt="Pós" data-en="After">Pós</td><td data-pt="Fotos da noite + agradecimento" data-en="Photos from the night + thank you">Fotos da noite + agradecimento</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Identidade -->
+            <section class="sm-section">
+                <div class="sm-head">
+                    <span class="label">03</span>
+                    <h2 data-pt="Identidade da campanha" data-en="Campaign identity">Identidade da campanha</h2>
+                </div>
+                <div class="sm-body">
+                    <p data-pt="Criei uma linguagem de fliperama e TV de tubo a partir do logo listrado da label: fonte pixelada, textos piscando como &quot;PRESS START&quot;, grade de subpixels RGB, ruído e vinheta."
+                       data-en="I built an arcade and CRT TV language from the label's striped logo: pixel type, text blinking like &quot;PRESS START&quot;, an RGB subpixel grid, noise and vignette.">Criei uma linguagem de fliperama e TV de tubo a partir do logo listrado da label: fonte pixelada, textos piscando como "PRESS START", grade de subpixels RGB, ruído e vinheta.</p>
+                    <div class="sm-swatches" style="margin-top: 22px;">
+                        <div class="sm-swatch"><span style="background:#000"></span><small>#000000</small></div>
+                        <div class="sm-swatch"><span style="background:#fff"></span><small>#FFFFFF</small></div>
+                        <div class="sm-swatch"><span style="background:#FF0000"></span><small>#FF0000</small></div>
+                    </div>
+                    <div class="meta">
+                        <span class="label" data-pt="Tipografia" data-en="Typography">Tipografia</span>
+                        <ul class="lines"><li>Press Start 2P</li><li>Consolas Bold</li></ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Peça em destaque -->
+            <section class="sm-section">
+                <div class="sm-head">
+                    <span class="label">04</span>
+                    <h2 data-pt="Peça: save the date" data-en="Piece: save the date">Peça: save the date</h2>
+                </div>
+                <div class="sm-body">
+                    <div class="sm-piece">
+                        <video autoplay loop muted playsinline controls>
+                            <source src="./images/antrosujo_savethedate.mp4" type="video/mp4">
+                        </video>
+                        <div>
+                            <p data-pt="Reels de 10 segundos que abre a campanha. O logo se monta como uma tela carregando e dá lugar às informações do evento."
+                               data-en="A 10-second reel that opens the campaign. The logo builds itself like a loading screen and gives way to the event details.">Reels de 10 segundos que abre a campanha. O logo se monta como uma tela carregando e dá lugar às informações do evento.</p>
+                            <ul class="sm-steps" style="margin-top: 18px;">
+                                <li><span>0–2,5 s</span><span data-pt="As linhas do logo voam e encaixam, com barra e porcentagem em saltos" data-en="The logo's lines fly in and lock into place, with a bar and percentage jumping">As linhas do logo voam e encaixam, com barra e porcentagem em saltos</span></li>
+                                <li><span>2,5 s</span><span data-pt="Glow vermelho de &quot;carregou&quot;, e a música abre de abafada para cheia" data-en="Red &quot;loaded&quot; glow, and the music opens from muffled to full">Glow vermelho de "carregou", e a música abre de abafada para cheia</span></li>
+                                <li><span>3–4 s</span><span data-pt="O logo se desintegra em pixels" data-en="The logo disintegrates into pixels">O logo se desintegra em pixels</span></li>
+                                <li><span>4–10 s</span><span data-pt="Data piscando, endereço digitado letra por letra e @ do local" data-en="Blinking date, address typed letter by letter and the venue's handle">Data piscando, endereço digitado letra por letra e @ do local</span></li>
+                            </ul>
+                            <p style="margin-top: 18px;" data-pt="Publicado em collab com o local e as atrações, para somar o alcance dos cinco perfis."
+                               data-en="Published as a collab with the venue and the acts, adding up the reach of all five profiles.">Publicado em collab com o local e as atrações, para somar o alcance dos cinco perfis.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Novembro -->
+            <section class="sm-section">
+                <div class="sm-head">
+                    <span class="label">05</span>
+                    <h2 data-pt="Antes: evento de novembro" data-en="Before: November event">Antes: evento de novembro</h2>
+                </div>
+                <div class="sm-body">
+                    <p data-pt="A campanha de dezembro continua o trabalho que fiz para a label em novembro, quando a mesma estética de video game já tinha começado."
+                       data-en="The December campaign builds on the work I did for the label in November, when the same video game aesthetic first took shape.">A campanha de dezembro continua o trabalho que fiz para a label em novembro, quando a mesma estética de video game já tinha começado.</p>
+                    <div class="sm-captions" style="margin-top: 22px; grid-template-columns: repeat(2, minmax(0, 320px));">
+                        <figure style="margin:0;">
+                            <video autoplay loop muted playsinline style="width:100%;height:auto;background:#000;">
+                                <source src="./images/Composição 1_9.mp4" type="video/mp4">
+                            </video>
+                            <figcaption style="display:block;">
+                                <span class="label" style="margin-bottom:6px;">Reels · Choose your player</span>
+                                <span style="font-size:0.76rem;line-height:1.5;color:var(--text-2);" data-pt="Line-up apresentado como seleção de personagem: avatares 3D das atrações, &quot;1P&quot; piscando, glitch RGB e grade em perspectiva infinita, fechando com &quot;Ready?&quot;, &quot;Dance!&quot; e as informações do evento."
+                                      data-en="The line-up presented as a character select screen: 3D avatars of the acts, a blinking &quot;1P&quot;, RGB glitch and an endless perspective grid, ending with &quot;Ready?&quot;, &quot;Dance!&quot; and the event details.">Line-up apresentado como seleção de personagem: avatares 3D das atrações, "1P" piscando, glitch RGB e grade em perspectiva infinita, fechando com "Ready?", "Dance!" e as informações do evento.</span>
+                            </figcaption>
+                        </figure>
+                        <figure style="margin:0;">
+                            <video autoplay loop muted playsinline style="width:100%;height:auto;background:#000;">
+                                <source src="./images/antrosujostorie1.mp4" type="video/mp4">
+                            </video>
+                            <figcaption style="display:block;">
+                                <span class="label" style="margin-bottom:6px;">Stories · DVD</span>
+                                <span style="font-size:0.76rem;line-height:1.5;color:var(--text-2);" data-pt="O logo quicando como o protetor de tela de DVD, mudando de cor a cada batida, com textura de VHS e as informações do evento."
+                                      data-en="The logo bouncing like the old DVD screensaver, changing color on every hit, with a VHS texture and the event details.">O logo quicando como o protetor de tela de DVD, mudando de cor a cada batida, com textura de VHS e as informações do evento.</span>
+                            </figcaption>
+                        </figure>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Copy -->
+            <section class="sm-section">
+                <div class="sm-head">
+                    <span class="label">06</span>
+                    <h2 data-pt="Copy" data-en="Copy">Copy</h2>
+                </div>
+                <div class="sm-body">
+                    <p data-pt="Legendas curtas e diretas, no mesmo tom da label, com uma chamada para ação em cada fase."
+                       data-en="Short, direct captions in the label's voice, with a call to action in each phase.">Legendas curtas e diretas, no mesmo tom da label, com uma chamada para ação em cada fase.</p>
+                    <div class="sm-captions" style="margin-top: 22px;">
+                        <div class="sm-caption">
+                            <span class="label" data-pt="Anúncio" data-en="Announcement">Anúncio</span>
+                            ANTROSUJO VOLTA DIA 19/12 NO VÉIO CAFUZO
+                        </div>
+                        <div class="sm-caption">
+                            <span class="label">Line-up</span>
+                            Primeira confirmada do AntroSujo 🔴 Marca quem vai colar junto.
+                        </div>
+                        <div class="sm-caption">
+                            <span class="label" data-pt="Contagem" data-en="Countdown">Contagem</span>
+                            3 dias. 🔴 Salva esse post pra não esquecer.
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Ferramentas -->
+            <section class="sm-section">
+                <div class="sm-head">
+                    <span class="label">07</span>
+                    <h2 data-pt="Ferramentas e processo" data-en="Tools and process">Ferramentas e processo</h2>
+                </div>
+                <div class="sm-body">
+                    <p data-pt="Organizei o calendário numa planilha com status por peça, apresentei o plano à label em PDF para aprovação e agendei as publicações no Metricool, usando os melhores horários do perfil."
+                       data-en="I organized the calendar in a spreadsheet with a status for each piece, presented the plan to the label as a PDF for approval and scheduled the posts in Metricool, using the profile's best times.">Organizei o calendário numa planilha com status por peça, apresentei o plano à label em PDF para aprovação e agendei as publicações no Metricool, usando os melhores horários do perfil.</p>
+                    <div class="sm-tools" style="margin-top: 22px;">
+                        <span class="sm-tag">Metricool</span>
+                        <span class="sm-tag">After Effects</span>
+                        <span class="sm-tag">Premiere Pro</span>
+                        <span class="sm-tag">Illustrator</span>
+                        <span class="sm-tag">Photoshop</span>
+                        <span class="sm-tag" data-pt="Planilhas" data-en="Spreadsheets">Planilhas</span>
+                        <span class="sm-tag">Claude AI</span>
+                    </div>
+                    <p style="margin-top: 28px;" class="lead" data-pt="Campanha em andamento: novas peças e resultados entram aqui conforme forem publicados."
+                       data-en="Campaign in progress: new pieces and results will be added here as they go live.">Campanha em andamento: novas peças e resultados entram aqui conforme forem publicados.</p>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <footer>
+        <div class="wrap foot">
+            <span>&copy; 2026 Erica Correia Yabiku.</span>
+            <span>Motion Designer &amp; UI/UX</span>
+        </div>
+    </footer>
+    <script src="./script.js?v=11"></script>
+</body>
+</html>
