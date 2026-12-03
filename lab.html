@@ -94,7 +94,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visi
 <script>
 {
 const FPS=30,TAU=Math.PI*2;
-const DEF={size:'1080x1920',playing:true,rot:1,pulse:3,loop:true,loopF:450,sym:22,cx:3.8,sharp:100,dens:30,shape:'petals',look:'flat',scale:1.3,grid:70,cs:'binary',word:'',custom:'*+·',colorMode:'solid',c1:'#00ff40',c2:'#ff2e7e',bgMode:'solid',bg:'#000000',morph:false,mset:['petals','rings','spiral','star','lattice'],hold:60,trans:30,mstyle:'melt',mvary:false,src:'shapes',vFit:'fill',vPan:0,vZoom:1,vCrop:true,vAuto:true,vInv:false,vMix:0,vIn:0,vOut:0,tPal:'iron',tSmooth:4,tBg:true,tMotion:60,vMirror:true,camId:'',pBri:0,pCon:0,pMove:30,mode:'ascii',dStyle:'bayer',dScale:4,dThr:50,dDens:14,dWarp:25,dInv:false,dGlow:false,pSat:0,pMid:0,pHigh:0,pHue:0,pBlur:0,palMode:'grad',dDepth:7,dPreset:'antrosujo',dArt:'',dGrad:[['#000000',0],['#0600FF',.167],['#FC035D',.333],['#FF0000',.5],['#17EA00',.667],['#FFE600',.833],['#F7F9F7',1]]};
+const DEF={size:'1080x1920',playing:true,rot:1,pulse:3,loop:true,loopF:450,sym:22,cx:3.8,sharp:100,dens:30,shape:'petals',look:'flat',scale:1.3,grid:70,cs:'binary',word:'',custom:'*+·',colorMode:'solid',c1:'#00ff40',c2:'#ff2e7e',bgMode:'solid',bg:'#000000',morph:false,mset:['petals','rings','spiral','star','lattice'],hold:60,trans:30,mstyle:'melt',mvary:false,src:'shapes',vFit:'fill',vPan:0,vZoom:1,vCrop:true,vAuto:true,vInv:false,vMix:0,vIn:0,vOut:0,tPal:'iron',tSmooth:4,tBg:true,tMotion:60,vMirror:true,camId:'',pBri:0,pCon:0,pMove:30,mode:'ascii',dStyle:'bayer',dScale:4,dThr:50,dStr:100,dSerp:true,fPal:'pico8',dDens:14,dWarp:25,dInv:false,dGlow:false,pSat:0,pMid:0,pHigh:0,pHue:0,pBlur:0,palMode:'grad',dDepth:7,dPreset:'antrosujo',dArt:'',dGrad:[['#000000',0],['#0600FF',.167],['#FC035D',.333],['#FF0000',.5],['#17EA00',.667],['#FFE600',.833],['#F7F9F7',1]]};
 const LS=()=>P.morph&&P.mset.length?P.mset.length*(P.hold+P.trans):P.loopF;
 let vReady=false,vFrames=0,vCropR=null;
 let camReady=false,camStream=null,videoURL='';
@@ -133,18 +133,21 @@ const SPEC=[
   {k:'pBlur',t:'range',l:'Desfoque',min:0,max:20,step:.5}]],
  ['Dither',[
   {k:'dArt',t:'select',l:'Presets de arte',o:[['','— escolher —'],['anjo','Anjo verde'],['pop','Pop magenta'],['glitch','Glitch amarelo'],['neon','Neon roxo'],['sepia','Sépia noturno'],['handheld','Handheld'],['holo','Holograma'],['gato','Gato carmesim'],['crt','CRT verde'],['esfera','Esfera 1-bit'],['antrosujo','AntroSujo']]},
-  {k:'dStyle',t:'select',l:'Estilo',o:[['__g','Pontos'],['bayer','Bayer (grade ordenada)'],['floyd','Floyd–Steinberg'],['atkinson','Atkinson'],['halftone','Halftone (retícula)'],['__g','Glitch'],['wave','Waveform'],['lines','Linhas (Modulated Y)']]},
+  {k:'dStyle',t:'select',l:'Estilo',o:[['__g','Difusão de erro'],['floyd','Floyd–Steinberg'],['falsefs','Floyd–Steinberg simplificado'],['atkinson','Atkinson'],['burkes','Burkes'],['jjn','Jarvis–Judice–Ninke'],['stucki','Stucki'],['sierra','Sierra'],['sierra2','Sierra (duas linhas)'],['sierralite','Sierra Lite'],['stevenson','Stevenson–Arce'],['adapt3','Floyd adaptativo 3×3'],['adapt7','Floyd adaptativo 7×7'],['__g','Ordenado'],['bayer2','Bayer 2×2'],['bayer4','Bayer 4×4'],['bayer','Bayer 8×8'],['bayer16','Bayer 16×16'],['blue','Ruído azul'],['__g','Outros'],['random','Ruído aleatório'],['threshold','Limiar simples'],['posterize','Posterizar'],['halftone','Halftone (retícula)'],['__g','Glitch'],['wave','Waveform'],['lines','Linhas (Modulated Y)']]},
   {k:'dScale',t:'range',l:'Tamanho do pixel',min:1,max:24,step:1},
   {k:'dThr',t:'range',l:'Limiar de luminância',min:0,max:100,step:1},
+  {k:'dStr',t:'range',l:'Força do erro',min:0,max:150,step:5,show:()=>isDiff(P.dStyle)},
+  {k:'dSerp',t:'seg',l:'Varredura serpentina',o:[[false,'Off'],[true,'On']],show:()=>isDiff(P.dStyle)},
   {k:'dDens',t:'range',l:'Densidade de onda',min:1,max:60,step:1,show:()=>P.dStyle==='wave'||P.dStyle==='lines'},
   {k:'dWarp',t:'range',l:'Distorção',min:0,max:100,step:1,show:()=>P.dStyle==='wave'||P.dStyle==='lines'},
   {k:'dInv',t:'seg',l:'Inverter',o:[[false,'Off'],[true,'On']]},
   {k:'dGlow',t:'seg',l:'Brilho (glow)',o:[[false,'Off'],[true,'On']]}]],
  ['Paleta',[
-  {k:'palMode',t:'seg',l:'Cores',o:[['source','Da imagem'],['grad','Gradiente']]},
-  {k:'dDepth',t:'range',l:'Profundidade de cor',min:2,max:32,step:1},
+  {k:'palMode',t:'seg',l:'Cores',o:[['source','Da imagem'],['grad','Gradiente'],['fixed','Paleta fixa']]},
+  {k:'fPal',t:'select',l:'Paleta',o:[['pico8','PICO-8 (16)'],['gameboy','Game Boy (4)'],['cga','CGA (16)'],['cga1','CGA ciano e magenta (4)'],['c64','Commodore 64 (16)'],['zx','ZX Spectrum (15)'],['db16','DawnBringer (16)'],['gray4','Cinza (4)'],['gray8','Cinza (8)'],['bw','Preto e branco (2)'],['grad','Cores do gradiente']],show:()=>P.palMode==='fixed'},
+  {k:'dDepth',t:'range',l:'Profundidade de cor',min:2,max:32,step:1,show:()=>P.palMode!=='fixed'},
   {k:'dPreset',t:'select',l:'Gradientes prontos',o:[['antrosujo','AntroSujo'],['roxo','Roxo e vermelho'],['neon','Verde neon'],['ciano','Ciano'],['gameboy','Game Boy'],['pb','Preto e branco'],['custom','Personalizado']],show:()=>P.palMode==='grad'},
-  {k:'dGrad',t:'grad',l:'Gradiente',show:()=>P.palMode==='grad'}]],
+  {k:'dGrad',t:'grad',l:'Gradiente',show:()=>P.palMode==='grad'||(P.palMode==='fixed'&&P.fPal==='grad')}]],
  ['Animação',[
   {k:'playing',t:'seg',l:'Animação',o:[[false,'Pausar'],[true,'Play']]},
   {k:'rot',t:'range',l:'Rotação',min:-10,max:10,step:1},
@@ -202,7 +205,7 @@ function secVis(){SPEC.forEach(([t],si)=>{const d=$('s_'+si);if(!d)return;
   d.style.display=hide?'none':''})}
 var GRADS=(()=>{const P0={antrosujo:['#000000','#0600FF','#FC035D','#FF0000','#17EA00','#FFE600','#F7F9F7'],roxo:['#0a0418','#3a0a6e','#820afa','#e60a96','#ff2e3e','#fa5afa'],neon:['#020806','#0b3d2a','#1e8f5a','#7dffc0','#e8fff4'],ciano:['#0c1820','#1d4a5c','#4f9fb5','#a8e6f0','#f4fbfd'],gameboy:['#0f380f','#306230','#8bac0f','#9bbc0f'],pb:['#000000','#ffffff']},o={};
   for(const k in P0){const a=P0[k],n=a.length;o[k]=a.map((c,i)=>[c,+(i/(n-1)).toFixed(3)])}return o})();
-var ART_BASE={dThr:50,dInv:false,dGlow:false,pBri:0,pCon:0,pSat:0,pMid:0,pHigh:0,pHue:0,pBlur:0,dDens:14,dWarp:25,palMode:'grad',dPreset:'custom'};
+var ART_BASE={dThr:50,dStr:100,dSerp:true,dInv:false,dGlow:false,pBri:0,pCon:0,pSat:0,pMid:0,pHigh:0,pHue:0,pBlur:0,dDens:14,dWarp:25,palMode:'grad',dPreset:'custom'};
 var ARTS={
  anjo:{dStyle:'bayer',dScale:3,dDepth:6,dGrad:[['#020a02',0],['#0f5a12',.35],['#39ff4a',.7],['#ffd0f0',1]],pCon:15},
  pop:{dStyle:'floyd',dScale:3,dDepth:8,dGrad:[['#12124a',0],['#3d2bd6',.3],['#b43cff',.55],['#ff5fd0',.8],['#ff9a3c',1]],pCon:20},
@@ -245,12 +248,76 @@ function applyTone(d){const t=toneLUT();if(!t)return;for(let o=0;o<d.length;o+=4
 const lumOf=c=>c[0]*.299+c[1]*.587+c[2]*.114;
 function palRGB(){const n=Math.max(2,P.dDepth|0);return Array.from({length:n},(_,i)=>gradAt(i/(n-1)))}
 var BAYER=[[0,32,8,40,2,34,10,42],[48,16,56,24,50,18,58,26],[12,44,4,36,14,46,6,38],[60,28,52,20,62,30,54,22],[3,35,11,43,1,33,9,41],[51,19,59,27,49,17,57,25],[15,47,7,39,13,45,5,37],[63,31,55,23,61,29,53,21]].map(r=>r.map(v=>(v+.5)/64));
-function dch(a,m,st,gw,gh){const n=gw*gh,o=new Uint8Array(n),k=m-1;
-  if(st==='bayer'){for(let y=0;y<gh;y++){const br=BAYER[y&7];for(let x=0;x<gw;x++){const q=y*gw+x;o[q]=Math.min(k,Math.max(0,Math.floor(a[q]*k+br[x&7])))}}return o}
-  const e=Float32Array.from(a),atk=st==='atkinson';
-  for(let y=0;y<gh;y++)for(let x=0;x<gw;x++){const q=y*gw+x,v=e[q],i=Math.min(k,Math.max(0,Math.round(v*k)));o[q]=i;const err=v-i/k;
-    if(atk){const e8=err/8;if(x+1<gw)e[q+1]+=e8;if(x+2<gw)e[q+2]+=e8;if(y+1<gh){if(x>0)e[q+gw-1]+=e8;e[q+gw]+=e8;if(x+1<gw)e[q+gw+1]+=e8}if(y+2<gh)e[q+2*gw]+=e8}
-    else{if(x+1<gw)e[q+1]+=err*.4375;if(y+1<gh){if(x>0)e[q+gw-1]+=err*.1875;e[q+gw]+=err*.3125;if(x+1<gw)e[q+gw+1]+=err*.0625}}}
+/* núcleos de difusão de erro: [dx,dy,peso], divisor */
+var KERN={
+ floyd:[[[1,0,7],[-1,1,3],[0,1,5],[1,1,1]],16],
+ falsefs:[[[1,0,3],[0,1,3],[1,1,2]],8],
+ atkinson:[[[1,0,1],[2,0,1],[-1,1,1],[0,1,1],[1,1,1],[0,2,1]],8],
+ burkes:[[[1,0,8],[2,0,4],[-2,1,2],[-1,1,4],[0,1,8],[1,1,4],[2,1,2]],32],
+ jjn:[[[1,0,7],[2,0,5],[-2,1,3],[-1,1,5],[0,1,7],[1,1,5],[2,1,3],[-2,2,1],[-1,2,3],[0,2,5],[1,2,3],[2,2,1]],48],
+ stucki:[[[1,0,8],[2,0,4],[-2,1,2],[-1,1,4],[0,1,8],[1,1,4],[2,1,2],[-2,2,1],[-1,2,2],[0,2,4],[1,2,2],[2,2,1]],42],
+ sierra:[[[1,0,5],[2,0,3],[-2,1,2],[-1,1,4],[0,1,5],[1,1,4],[2,1,2],[-1,2,2],[0,2,3],[1,2,2]],32],
+ sierra2:[[[1,0,4],[2,0,3],[-2,1,1],[-1,1,2],[0,1,3],[1,1,2],[2,1,1]],16],
+ sierralite:[[[1,0,2],[-1,1,1],[0,1,1]],4],
+ stevenson:[[[2,0,32],[-3,1,12],[-1,1,26],[1,1,30],[3,1,16],[-2,2,12],[0,2,26],[2,2,12],[-3,3,5],[-1,3,12],[1,3,12],[3,3,5]],200]};
+KERN.adapt3=KERN.adapt7=KERN.floyd;
+const isDiff=s=>!!KERN[s];
+/* matrizes ordenadas: Bayer 2/4/8/16 e ruído azul 64×64 (gerado uma vez) */
+function bayerN(n){let m=[[0]];while(m.length<n){const s=m.length,r=[];for(let y=0;y<s*2;y++){r.push([]);for(let x=0;x<s*2;x++){const v=m[y%s][x%s]*4;r[y].push(v+[[0,2],[3,1]][y<s?0:1][x<s?0:1])}}m=r}
+  const t=n*n;return{n,m:Float32Array.from(m.flat(),v=>(v+.5)/t)}}
+var ORD={},BLUE=null;
+function blueNoise(){if(BLUE)return BLUE;const N=64,S=N*N,R=7,sg=2*1.9*1.9,en=new Float32Array(S),rank=new Float32Array(S),used=new Uint8Array(S),K=[];
+  for(let dy=-R;dy<=R;dy++)for(let dx=-R;dx<=R;dx++)K.push([dx,dy,Math.exp(-(dx*dx+dy*dy)/sg)]);
+  let s=12345;const rnd=()=>(s=(s*1103515245+12345)>>>0)/4294967296;for(let i=0;i<S;i++)en[i]=rnd()*1e-3;
+  for(let r=0;r<S;r++){let b=-1,bv=Infinity;for(let i=0;i<S;i++)if(!used[i]&&en[i]<bv){bv=en[i];b=i}
+    used[b]=1;rank[b]=(r+.5)/S;const bx=b%N,by=b/N|0;for(const[dx,dy,w]of K)en[((by+dy+N)%N)*N+(bx+dx+N)%N]+=w}
+  return BLUE={n:N,m:rank}}
+function ordMat(st){if(st==='blue')return blueNoise();if(st==='bayer')st='bayer8';if(!ORD[st])ORD[st]=bayerN(+st.slice(5));return ORD[st]}
+const hash2=(x,y)=>{let h=Math.imul(x,374761393)+Math.imul(y,668265263)|0;h=Math.imul(h^h>>>13,1274126177);return((h^h>>>16)>>>0)/4294967296};
+function localMean(a,gw,gh,r){const W1=gw+1,I=new Float64Array(W1*(gh+1)),m=new Float32Array(gw*gh);
+  for(let y=0;y<gh;y++){let s=0;for(let x=0;x<gw;x++){s+=a[y*gw+x];I[(y+1)*W1+x+1]=I[y*W1+x+1]+s}}
+  for(let y=0;y<gh;y++){const y0=Math.max(0,y-r),y1=Math.min(gh,y+r+1);for(let x=0;x<gw;x++){const x0=Math.max(0,x-r),x1=Math.min(gw,x+r+1);
+    m[y*gw+x]=(I[y1*W1+x1]-I[y0*W1+x1]-I[y1*W1+x0]+I[y0*W1+x0])/((y1-y0)*(x1-x0))}}return m}
+/* paletas fixas de máquinas clássicas (cores reais de cada sistema) */
+var FIXPALS={
+ gameboy:['0f380f','306230','8bac0f','9bbc0f'],
+ pico8:['000000','1d2b53','7e2553','008751','ab5236','5f574f','c2c3c7','fff1e8','ff004d','ffa300','ffec27','00e436','29adff','83769c','ff77a8','ffccaa'],
+ cga:['000000','0000aa','00aa00','00aaaa','aa0000','aa00aa','aa5500','aaaaaa','555555','5555ff','55ff55','55ffff','ff5555','ff55ff','ffff55','ffffff'],
+ cga1:['000000','55ffff','ff55ff','ffffff'],
+ c64:['000000','ffffff','68372b','70a4b2','6f3d86','588d43','352879','b8c76f','6f4f25','433900','9a6759','444444','6c6c6c','9ad284','6c5eb5','959595'],
+ db16:['140c1c','442434','30346d','4e4a4e','854c30','346524','d04648','757161','597dce','d27d2c','8595a1','6daa2c','d2aa99','6dc2ca','dad45e','deeed6'],
+ zx:['000000','0000d7','d70000','d700d7','00d700','00d7d7','d7d700','d7d7d7','0000ff','ff0000','ff00ff','00ff00','00ffff','ffff00','ffffff'],
+ gray4:['000000','555555','aaaaaa','ffffff'],
+ gray8:['000000','242424','494949','6d6d6d','929292','b6b6b6','dbdbdb','ffffff'],
+ bw:['000000','ffffff']};
+/* devolve a paleta em RGB 0..255, ordenada do escuro ao claro (halftone e glitch usam essa ordem) */
+function fixedPal(){const k=P.fPal||'pico8';let a;
+  if(k==='grad')a=gradSorted().map(s=>hexRGB(s[0]));else a=(FIXPALS[k]||FIXPALS.pico8).map(h=>hexRGB('#'+h));
+  return a.slice().sort((x,y)=>lumOf(x)-lumOf(y))}
+/* dither em cor: cada pixel vira a cor mais próxima da paleta (distância com peso perceptual) */
+function dchPal(R,G,B,L,pal,st,gw,gh){const n=gw*gh,o=new Uint8Array(n),np=pal.length,pr=new Float32Array(np),pg=new Float32Array(np),pb=new Float32Array(np);
+  for(let i=0;i<np;i++){pr[i]=pal[i][0]/255;pg[i]=pal[i][1]/255;pb[i]=pal[i][2]/255}
+  const near=(r,g,b)=>{let bi=0,bd=Infinity;for(let i=0;i<np;i++){const dr=r-pr[i],dg=g-pg[i],db=b-pb[i],dd=2*dr*dr+4*dg*dg+3*db*db;if(dd<bd){bd=dd;bi=i}}return bi};
+  if(st==='posterize'||st==='threshold'){for(let q=0;q<n;q++)o[q]=near(R[q],G[q],B[q]);return o}
+  if(!isDiff(st)){const sp=1.1/Math.cbrt(np),M=st==='random'?null:ordMat(st);
+    for(let y=0;y<gh;y++)for(let x=0;x<gw;x++){const q=y*gw+x,t=(M?M.m[(y%M.n)*M.n+x%M.n]:hash2(x,y))-.5;o[q]=near(R[q]+t*sp,G[q]+t*sp,B[q]+t*sp)}return o}
+  const[ker,div]=KERN[st],str=(P.dStr??100)/100/div,serp=!!P.dSerp,eR=Float32Array.from(R),eG=Float32Array.from(G),eB=Float32Array.from(B),
+    lm=st==='adapt3'||st==='adapt7'?localMean(L,gw,gh,st==='adapt3'?1:3):null,cl=v=>v<-.5?-.5:v>1.5?1.5:v;
+  for(let y=0;y<gh;y++){const rev=serp&&(y&1),sx=rev?-1:1;
+    for(let i=0;i<gw;i++){const x=rev?gw-1-i:i,q=y*gw+x,r=cl(eR[q]),g=cl(eG[q]),b=cl(eB[q]),ad=lm?L[q]-lm[q]:0,ix=near(r+ad,g+ad,b+ad);o[q]=ix;
+      const er=(r-pr[ix])*str,eg=(g-pg[ix])*str,eb=(b-pb[ix])*str;
+      for(let j=0;j<ker.length;j++){const kk=ker[j],xx=x+kk[0]*sx,yy=y+kk[1];if(xx<0||xx>=gw||yy>=gh)continue;const p=yy*gw+xx,w=kk[2];eR[p]+=er*w;eG[p]+=eg*w;eB[p]+=eb*w}}}
+  return o}
+/* a: valores 0..1, m: nº de níveis. Devolve o índice do nível de cada pixel. */
+function dch(a,m,st,gw,gh){const n=gw*gh,o=new Uint8Array(n),k=m-1,cl=v=>v<0?0:v>k?k:v;
+  if(st==='posterize'){for(let q=0;q<n;q++)o[q]=cl(Math.round(a[q]*k));return o}
+  if(st==='threshold'){for(let q=0;q<n;q++)o[q]=cl(Math.floor(a[q]*k+.5));return o}
+  if(st==='random'){for(let y=0;y<gh;y++)for(let x=0;x<gw;x++){const q=y*gw+x;o[q]=cl(Math.floor(a[q]*k+hash2(x,y)))}return o}
+  if(!isDiff(st)){const M=ordMat(st),N=M.n,mm=M.m;for(let y=0;y<gh;y++){const ro=(y%N)*N;for(let x=0;x<gw;x++){const q=y*gw+x;o[q]=cl(Math.floor(a[q]*k+mm[ro+x%N]))}}return o}
+  const[ker,div]=KERN[st],str=(P.dStr??100)/100/div,serp=!!P.dSerp,e=Float32Array.from(a),lm=st==='adapt3'||st==='adapt7'?localMean(a,gw,gh,st==='adapt3'?1:3):null;
+  for(let y=0;y<gh;y++){const rev=serp&&(y&1),sx=rev?-1:1;
+    for(let i=0;i<gw;i++){const x=rev?gw-1-i:i,q=y*gw+x,v=e[q],t=lm?v+(a[q]-lm[q]):v,ix=cl(Math.round(t*k));o[q]=ix;const err=(v-ix/k)*str;if(!err)continue;
+      for(let j=0;j<ker.length;j++){const kk=ker[j],xx=x+kk[0]*sx,yy=y+kk[1];if(xx<0||xx>=gw||yy>=gh)continue;e[yy*gw+xx]+=err*kk[2]}}}
   return o}
 var dc=document.createElement('canvas'),dcx=dc.getContext('2d',{willReadFrequently:true}),oc=document.createElement('canvas'),ocx=oc.getContext('2d');
 function ditherRender(img,f){
@@ -267,13 +334,13 @@ function ditherRender(img,f){
   let lo=0,hi=255;
   if(img&&P.vAuto){const hist=new Uint32Array(256);let c=0;for(let o=0;o<d.length;o+=16){const l=lumOf([d[o],d[o+1],d[o+2]])|0;if(l>6){hist[l]++;c++}}
     if(c>50){let acc=0,a=0,b=255;for(let i=0;i<256;i++){acc+=hist[i];if(acc>c*.02){a=i;break}}acc=0;for(let i=255;i>=0;i--){acc+=hist[i];if(acc>c*.01){b=i;break}}if(b-a>20){lo=a;hi=b}}}
-  const sp=Math.max(1,hi-lo),bias=(50-P.dThr)/100,src=P.palMode==='source',inv=P.dInv;
-  const lum=new Float32Array(n),R=src?new Float32Array(n):null,G=src?new Float32Array(n):null,B=src?new Float32Array(n):null;
+  const sp=Math.max(1,hi-lo),bias=(50-P.dThr)/100,src=P.palMode==='source',fixed=P.palMode==='fixed',rgb=src||fixed,inv=P.dInv;
+  const lum=new Float32Array(n),R=rgb?new Float32Array(n):null,G=rgb?new Float32Array(n):null,B=rgb?new Float32Array(n):null;
   for(let q=0;q<n;q++){const o=q*4;let r=(d[o]-lo)/sp+bias,g=(d[o+1]-lo)/sp+bias,b=(d[o+2]-lo)/sp+bias;
     r=r<0?0:r>1?1:r;g=g<0?0:g>1?1:g;b=b<0?0:b>1?1:b;if(inv){r=1-r;g=1-g;b=1-b}
-    lum[q]=r*.299+g*.587+b*.114;if(src){R[q]=r;G[q]=g;B[q]=b}}
+    lum[q]=r*.299+g*.587+b*.114;if(rgb){R[q]=r;G[q]=g;B[q]=b}}
   const per=Math.max(1,LS()),phase=P.loop?TAU*((f%per)/per)*Math.max(1,Math.round(P.pulse)):f/FPS*P.pulse*.7;
-  const st=P.dStyle,lv=Math.max(2,P.dDepth|0),pal=src?null:palRGB(),np=pal?pal.length:0;
+  const st=P.dStyle,lv=Math.max(2,P.dDepth|0),pal=src?null:fixed?fixedPal():palRGB(),np=pal?pal.length:0;
   const qv=v=>Math.round((v<0?0:v>1?1:v)*(lv-1))/(lv-1)*255;
   ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,W,H);
   if(st==='halftone'){
@@ -297,6 +364,7 @@ function ditherRender(img,f){
         od[o+3]=255}
     }else if(src){const iR=dch(R,lv,st,gw,gh),iG=dch(G,lv,st,gw,gh),iB=dch(B,lv,st,gw,gh),s=255/(lv-1);
       for(let q=0;q<n;q++){const o=q*4;od[o]=iR[q]*s;od[o+1]=iG[q]*s;od[o+2]=iB[q]*s;od[o+3]=255}}
+    else if(fixed){const ix=dchPal(R,G,B,lum,pal,st,gw,gh);for(let q=0;q<n;q++){const o=q*4,c=pal[ix[q]];od[o]=c[0];od[o+1]=c[1];od[o+2]=c[2];od[o+3]=255}}
     else{const ix=dch(lum,np,st,gw,gh);for(let q=0;q<n;q++){const o=q*4,c=pal[ix[q]];od[o]=c[0];od[o+1]=c[1];od[o+2]=c[2];od[o+3]=255}}
     ocx.putImageData(im,0,0);
     ctx.imageSmoothingEnabled=false;ctx.drawImage(oc,0,0,W,H);
@@ -305,7 +373,7 @@ function ditherRender(img,f){
   if(P.dGlow&&st==='halftone'){ctx.save();ctx.globalCompositeOperation='lighter';ctx.globalAlpha=.6;ctx.filter=`blur(${Math.max(3,px*2)}px)`;ctx.drawImage(cv,0,0);ctx.restore()}
 }
 Object.assign(EN,{"Gradiente":"Gradient","Gradientes prontos":"Preset gradients","Inverter gradiente":"Reverse gradient","Posição":"Position","Presets de arte":"Art presets","Anjo verde":"Green angel","Pop magenta":"Magenta pop","Glitch amarelo":"Yellow glitch","Neon roxo":"Purple neon","Sépia noturno":"Night sepia","Handheld":"Handheld","Holograma":"Hologram","Gato carmesim":"Crimson cat","CRT verde":"Green CRT","Esfera 1-bit":"1-bit sphere"});
-Object.assign(EN,{"Ajustes da foto":"Photo adjustments","Saturação":"Saturation","Meios-tons":"Midtones","Realces":"Highlights","Matiz":"Hue","Desfoque":"Blur","Dither":"Dither","Paleta":"Palette","Pontos":"Dots","Glitch":"Glitch","Bayer (grade ordenada)":"Bayer (ordered grid)","Floyd–Steinberg":"Floyd–Steinberg","Atkinson":"Atkinson","Halftone (retícula)":"Halftone","Waveform":"Waveform","Linhas (Modulated Y)":"Lines (Modulated Y)","Tamanho do pixel":"Pixel size","Limiar de luminância":"Luminance threshold","Densidade de onda":"Wave density","Distorção":"Warp","Inverter":"Invert","Brilho (glow)":"Glow","Cores":"Colors","Duas cores":"Two colors","Profundidade de cor":"Color depth","Cor escura":"Dark color","Cor clara":"Light color","Paletas prontas":"Preset palettes","Cores da paleta":"Palette colors","Roxo e vermelho":"Purple & red","Verde neon":"Neon green","Ciano":"Cyan","Preto e branco":"Black & white","Personalizada":"Custom","Adicionar cor":"Add color","Remover cor":"Remove color"});
+Object.assign(EN,{"Ajustes da foto":"Photo adjustments","Saturação":"Saturation","Meios-tons":"Midtones","Realces":"Highlights","Matiz":"Hue","Desfoque":"Blur","Dither":"Dither","Paleta":"Palette","Pontos":"Dots","Glitch":"Glitch","Bayer (grade ordenada)":"Bayer (ordered grid)","Difusão de erro":"Error diffusion","Floyd–Steinberg simplificado":"False Floyd–Steinberg","Sierra (duas linhas)":"Two-row Sierra","Floyd adaptativo 3×3":"Adaptive Floyd 3×3","Floyd adaptativo 7×7":"Adaptive Floyd 7×7","Ordenado":"Ordered","Ruído azul":"Blue noise","Outros":"Other","Ruído aleatório":"Random noise","Limiar simples":"Binary threshold","Posterizar":"Posterize","Força do erro":"Error strength","Paleta fixa":"Fixed palette","CGA ciano e magenta (4)":"CGA cyan & magenta (4)","Cinza (4)":"Grayscale (4)","Cinza (8)":"Grayscale (8)","Preto e branco (2)":"Black & white (2)","Cores do gradiente":"Gradient colors","Varredura serpentina":"Serpentine scan","Floyd–Steinberg":"Floyd–Steinberg","Atkinson":"Atkinson","Halftone (retícula)":"Halftone","Waveform":"Waveform","Linhas (Modulated Y)":"Lines (Modulated Y)","Tamanho do pixel":"Pixel size","Limiar de luminância":"Luminance threshold","Densidade de onda":"Wave density","Distorção":"Warp","Inverter":"Invert","Brilho (glow)":"Glow","Cores":"Colors","Duas cores":"Two colors","Profundidade de cor":"Color depth","Cor escura":"Dark color","Cor clara":"Light color","Paletas prontas":"Preset palettes","Cores da paleta":"Palette colors","Roxo e vermelho":"Purple & red","Verde neon":"Neon green","Ciano":"Cyan","Preto e branco":"Black & white","Personalizada":"Custom","Adicionar cor":"Add color","Remover cor":"Remove color"});
 
 /* ---------- UI ---------- */
 function ctrl(c){
