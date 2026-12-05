@@ -94,8 +94,8 @@ button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visi
 <script>
 {
 const FPS=30,TAU=Math.PI*2;
-const DEF={t3Text:'ericayabiku-ascii-lab-texto-3d-',t3Shape:'vase',t3Font:'mono',t3Bold:false,t3Size:24,t3Cols:44,t3Rows:30,t3Rad:100,t3Amp:45,t3Tilt:18,t3Persp:55,t3Flow:1,t3Fade:55,t3Follow:true,t3c1:'#ffffff',t3c2:'#7f8cff',size:'1080x1920',playing:true,rot:1,pulse:3,loop:true,loopF:450,sym:22,cx:3.8,sharp:100,dens:30,shape:'petals',look:'flat',scale:1.3,grid:70,cs:'binary',word:'',custom:'*+·',colorMode:'solid',c1:'#00ff40',c2:'#ff2e7e',bgMode:'solid',bg:'#000000',morph:false,mset:['petals','rings','spiral','star','lattice'],hold:60,trans:30,mstyle:'melt',mvary:false,src:'shapes',vFit:'fill',vPan:0,vZoom:1,vCrop:true,vAuto:true,vInv:false,vMix:0,vIn:0,vOut:0,tPal:'iron',tSmooth:4,tBg:true,tMotion:60,vMirror:true,camId:'',pBri:0,pCon:0,pMove:30,mode:'ascii',dStyle:'bayer',dScale:4,dThr:50,dStr:100,dSerp:true,dKern:'0 * 7 / 3 5 1',fPal:'pico8',fPal:'pico8',dDens:14,dWarp:25,dInv:false,dGlow:false,pSat:0,pMid:0,pHigh:0,pHue:0,pBlur:0,palMode:'grad',dDepth:7,dPreset:'antrosujo',dArt:'',dGrad:[['#000000',0],['#0600FF',.167],['#FC035D',.333],['#FF0000',.5],['#17EA00',.667],['#FFE600',.833],['#F7F9F7',1]]};
-const LS=()=>P.morph&&P.mset.length?P.mset.length*(P.hold+P.trans):P.loopF;
+const DEF={t3Morph:false,t3Seq:['vase','torus','sphere','flag'],t3Hold:60,t3Trans:50,t3MStyle:'sweep',t3Text:'ericayabiku-ascii-lab-texto-3d-',t3Shape:'vase',t3Font:'mono',t3Bold:false,t3Size:24,t3Cols:44,t3Rows:30,t3Rad:100,t3Amp:45,t3Tilt:18,t3Persp:55,t3Flow:1,t3Fade:55,t3Follow:true,t3c1:'#ffffff',t3c2:'#7f8cff',size:'1080x1920',playing:true,rot:1,pulse:3,loop:true,loopF:450,sym:22,cx:3.8,sharp:100,dens:30,shape:'petals',look:'flat',scale:1.3,grid:70,cs:'binary',word:'',custom:'*+·',colorMode:'solid',c1:'#00ff40',c2:'#ff2e7e',bgMode:'solid',bg:'#000000',morph:false,mset:['petals','rings','spiral','star','lattice'],hold:60,trans:30,mstyle:'melt',mvary:false,src:'shapes',vFit:'fill',vPan:0,vZoom:1,vCrop:true,vAuto:true,vInv:false,vMix:0,vIn:0,vOut:0,tPal:'iron',tSmooth:4,tBg:true,tMotion:60,vMirror:true,camId:'',pBri:0,pCon:0,pMove:30,mode:'ascii',dStyle:'bayer',dScale:4,dThr:50,dStr:100,dSerp:true,dKern:'0 * 7 / 3 5 1',fPal:'pico8',fPal:'pico8',dDens:14,dWarp:25,dInv:false,dGlow:false,pSat:0,pMid:0,pHigh:0,pHue:0,pBlur:0,palMode:'grad',dDepth:7,dPreset:'antrosujo',dArt:'',dGrad:[['#000000',0],['#0600FF',.167],['#FC035D',.333],['#FF0000',.5],['#17EA00',.667],['#FFE600',.833],['#F7F9F7',1]]};
+const LS=()=>P.mode==='type3d'?(P.t3Morph&&P.t3Seq.length>1?P.t3Seq.length*(P.t3Hold+P.t3Trans):P.loopF):P.morph&&P.mset.length?P.mset.length*(P.hold+P.trans):P.loopF;
 let vReady=false,vFrames=0,vCropR=null;
 let camReady=false,camStream=null,videoURL='';
 let pReady=false,pInfo='';
@@ -113,7 +113,12 @@ const SPEC=[
   {k:'mode',t:'seg',l:'Modo',o:[['ascii','ASCII'],['dither','Dither'],['type3d','Texto 3D']]}]],
  ['Texto 3D',[
   {k:'t3Text',t:'text',l:'Frase',max:160,ph:'Digite a frase…'},
-  {k:'t3Shape',t:'select',l:'Forma',o:[['__g','Giram no eixo'],['vase','Vaso'],['cylinder','Cilindro'],['sphere','Esfera'],['torus','Rosquinha'],['__g','Faixas'],['flag','Bandeira'],['zigzag','Zigue-zague'],['wavelines','Ondas de linhas'],['twist','Fita torcida']]},
+  {k:'t3Morph',t:'seg',l:'Transformar formas',o:[[false,'Off'],[true,'On']]},
+  {k:'t3Seq',t:'multi',l:'Formas na sequência',o:[['vase','Vaso'],['cylinder','Cilindro'],['sphere','Esfera'],['torus','Rosquinha'],['flag','Bandeira'],['zigzag','Zigue-zague'],['wavelines','Ondas de linhas'],['twist','Fita torcida']],show:()=>P.t3Morph},
+  {k:'t3Hold',t:'range',l:'Pausa em cada forma',min:0,max:300,step:5,show:()=>P.t3Morph},
+  {k:'t3Trans',t:'range',l:'Transição',min:10,max:200,step:5,show:()=>P.t3Morph},
+  {k:'t3MStyle',t:'seg',l:'Estilo da transição',o:[['sweep','Varredura'],['all','Tudo junto']],show:()=>P.t3Morph},
+  {k:'t3Shape',t:'select',l:'Forma',show:()=>!P.t3Morph,o:[['__g','Giram no eixo'],['vase','Vaso'],['cylinder','Cilindro'],['sphere','Esfera'],['torus','Rosquinha'],['__g','Faixas'],['flag','Bandeira'],['zigzag','Zigue-zague'],['wavelines','Ondas de linhas'],['twist','Fita torcida']]},
   {k:'t3Font',t:'seg',l:'Letra',o:[['mono','Mono'],['sans','Sans'],['serif','Serif'],['cond','Condensada']]},
   {k:'t3Bold',t:'seg',l:'Negrito',o:[[false,'Off'],[true,'On']]},
   {k:'t3Size',t:'range',l:'Tamanho do texto',min:6,max:90,step:1},
@@ -171,7 +176,7 @@ const SPEC=[
   {k:'rot',t:'range',l:'Rotação',min:-10,max:10,step:1},
   {k:'pulse',t:'range',l:'Pulso',min:0,max:10,step:.5},
   {k:'loop',t:'seg',l:'Loop perfeito',o:[[false,'Off'],[true,'On']]},
-  {k:'loopF',t:'range',l:'Duração (frames)',min:30,max:900,step:15,show:()=>!P.morph}]],
+  {k:'loopF',t:'range',l:'Duração (frames)',min:30,max:900,step:15,show:()=>P.mode==='type3d'?!P.t3Morph:!P.morph}]],
  ['Transformar mandalas',[
   {k:'morph',t:'seg',l:'Transformar',o:[[false,'Off'],[true,'On']]},
   {k:'mset',t:'multi',l:'Formas na sequência',o:[['petals','Pétalas'],['rings','Anéis'],['spiral','Espiral'],['star','Estrela'],['lattice','Treliça']],show:()=>P.morph},
@@ -464,7 +469,7 @@ function ditherRender(img,f){
   if(P.dGlow&&(st==='halftone'||st==='stipple'||st==='asciimos')){ctx.save();ctx.globalCompositeOperation='lighter';ctx.globalAlpha=.6;ctx.filter=`blur(${Math.max(3,px*2)}px)`;ctx.drawImage(cv,0,0);ctx.restore()}
 }
 Object.assign(EN,{"Gradiente":"Gradient","Gradientes prontos":"Preset gradients","Inverter gradiente":"Reverse gradient","Posição":"Position","Presets de arte":"Art presets","Anjo verde":"Green angel","Pop magenta":"Magenta pop","Glitch amarelo":"Yellow glitch","Neon roxo":"Purple neon","Sépia noturno":"Night sepia","Handheld":"Handheld","Holograma":"Hologram","Gato carmesim":"Crimson cat","CRT verde":"Green CRT","Esfera 1-bit":"1-bit sphere"});
-Object.assign(EN,{"Texto 3D":"3D Type","Frase":"Phrase","Digite a frase…":"Type the phrase…","Giram no eixo":"Spinning","Vaso":"Vase","Cilindro":"Cylinder","Esfera":"Sphere","Rosquinha":"Torus","Faixas":"Ribbons","Bandeira":"Flag","Zigue-zague":"Zigzag","Ondas de linhas":"Wave lines","Fita torcida":"Twisted ribbon","Letra":"Typeface","Condensada":"Condensed","Negrito":"Bold","Tamanho do texto":"Text size","Colunas (letras por linha)":"Columns (letters per line)","Linhas":"Rows","Escala da forma":"Shape scale","Amplitude da onda":"Wave amplitude","Inclinação":"Tilt","Perspectiva":"Perspective","Texto correndo":"Text flow","Apagar o fundo da forma":"Fade the back","Letras seguem a curva":"Letters follow the curve","Cor da frente":"Front color","Cor de trás":"Back color"});
+Object.assign(EN,{"Texto 3D":"3D Type","Transformar formas":"Morph shapes","Estilo da transição":"Transition style","Varredura":"Sweep","Tudo junto":"All at once","Frase":"Phrase","Digite a frase…":"Type the phrase…","Giram no eixo":"Spinning","Vaso":"Vase","Cilindro":"Cylinder","Esfera":"Sphere","Rosquinha":"Torus","Faixas":"Ribbons","Bandeira":"Flag","Zigue-zague":"Zigzag","Ondas de linhas":"Wave lines","Fita torcida":"Twisted ribbon","Letra":"Typeface","Condensada":"Condensed","Negrito":"Bold","Tamanho do texto":"Text size","Colunas (letras por linha)":"Columns (letters per line)","Linhas":"Rows","Escala da forma":"Shape scale","Amplitude da onda":"Wave amplitude","Inclinação":"Tilt","Perspectiva":"Perspective","Texto correndo":"Text flow","Apagar o fundo da forma":"Fade the back","Letras seguem a curva":"Letters follow the curve","Cor da frente":"Front color","Cor de trás":"Back color"});
 Object.assign(EN,{"Ajustes da foto":"Photo adjustments","Saturação":"Saturation","Meios-tons":"Midtones","Realces":"Highlights","Matiz":"Hue","Desfoque":"Blur","Dither":"Dither","Paleta":"Palette","Pontos":"Dots","Glitch":"Glitch","Bayer (grade ordenada)":"Bayer (ordered grid)","Difusão de erro":"Error diffusion","Floyd–Steinberg simplificado":"False Floyd–Steinberg","Sierra (duas linhas)":"Two-row Sierra","Floyd adaptativo 3×3":"Adaptive Floyd 3×3","Floyd adaptativo 7×7":"Adaptive Floyd 7×7","Ordenado":"Ordered","Ruído azul":"Blue noise","Riemersma (curva de Hilbert)":"Riemersma (Hilbert curve)","Núcleo personalizado":"Custom kernel","Núcleo (linhas separadas por /, * = pixel atual)":"Kernel (rows split by /, * = current pixel)","Pontilhismo (stipple)":"Stipple","Xilogravura":"Woodcut","Mosaico ASCII":"ASCII mosaic","Outros":"Other","Ruído aleatório":"Random noise","Limiar simples":"Binary threshold","Posterizar":"Posterize","Força do erro":"Error strength","Paleta fixa":"Fixed palette","CGA ciano e magenta (4)":"CGA cyan & magenta (4)","Cinza (4)":"Grayscale (4)","Cinza (8)":"Grayscale (8)","Preto e branco (2)":"Black & white (2)","Cores do gradiente":"Gradient colors","Varredura serpentina":"Serpentine scan","Floyd–Steinberg":"Floyd–Steinberg","Atkinson":"Atkinson","Halftone (retícula)":"Halftone","Waveform":"Waveform","Linhas (Modulated Y)":"Lines (Modulated Y)","Tamanho do pixel":"Pixel size","Limiar de luminância":"Luminance threshold","Densidade de onda":"Wave density","Distorção":"Warp","Inverter":"Invert","Brilho (glow)":"Glow","Cores":"Colors","Duas cores":"Two colors","Profundidade de cor":"Color depth","Cor escura":"Dark color","Cor clara":"Light color","Paletas prontas":"Preset palettes","Cores da paleta":"Palette colors","Roxo e vermelho":"Purple & red","Verde neon":"Neon green","Ciano":"Cyan","Preto e branco":"Black & white","Personalizada":"Custom","Adicionar cor":"Add color","Remover cor":"Remove color"});
 
 /* ---------- UI ---------- */
@@ -605,22 +610,28 @@ function type3dRender(f,forceBg){
   const W=cv.width,H=cv.height,L=Math.max(1,LS()),p=(f%L)/L;
   ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,W,H);
   if(P.bgMode==='solid'||forceBg){ctx.fillStyle=P.bgMode==='solid'?P.bg:'#000';ctx.fillRect(0,0,W,H)}
-  const txt=[...(String(P.t3Text||'').replace(/\s+/g,' ').trim()||'texto 3d ')],n=txt.length,sh=P.t3Shape,closed=T3CLOSED.has(sh);
+  const txt=[...(String(P.t3Text||'').replace(/\s+/g,' ').trim()||'texto 3d ')],n=txt.length;
+  /* transformação: em que forma estamos, qual vem depois e quanto da transição já passou (0 a 1) */
+  let sh=P.t3Shape,sh2=sh,mt=0;
+  if(P.t3Morph&&P.t3Seq.length>1){const sq=P.t3Seq,pr=P.t3Hold+P.t3Trans,lf=((f%L)+L)%L,i=Math.floor(lf/pr)%sq.length,lc=lf-i*pr;sh=sq[i];sh2=sq[(i+1)%sq.length];mt=lc<P.t3Hold?0:(lc-P.t3Hold)/P.t3Trans}
+  const closed=T3CLOSED.has(sh)&&T3CLOSED.has(sh2),sm=x=>x<=0?0:x>=1?1:x*x*(3-2*x);
   const spin=P.loop?TAU*Math.round(P.rot)*p:f/FPS*P.rot*.35,ph=P.loop?TAU*Math.round(P.pulse)*p:f/FPS*P.pulse*.7;
   let cols=Math.max(2,P.t3Cols|0);const rows=Math.max(1,P.t3Rows|0);
   if(closed&&n<=cols)cols=Math.max(n,Math.round(cols/n)*n);
   /* texto correndo: em loop, anda um número inteiro de voltas (formas fechadas) ou de frases (faixas) */
   const per=closed?cols:n*Math.max(1,Math.round(cols/n)),off=P.loop?Math.round(P.t3Flow)*per*p:f/FPS*P.t3Flow*3,whole=Math.floor(off),frac=off-whole;
   const asp=H/W>1.2?Math.min(1.6,H/W*.8):1,R=Math.min(W,H)*.4*P.t3Rad/100;
-  const yaw=closed?spin:.55*Math.sin(spin),tl=P.t3Tilt*Math.PI/180,cy=Math.cos(yaw),sy=Math.sin(yaw),ct=Math.cos(tl),st=Math.sin(tl);
+  const PT=(u,v)=>{const a=t3Point(sh,u,v,P.t3Amp,ph,asp);if(!mt)return a;const w=sm(P.t3MStyle==='sweep'?mt*1.7-v*.7:mt);if(!w)return a;const b=t3Point(sh2,u,v,P.t3Amp,ph,asp);return[a[0]+(b[0]-a[0])*w,a[1]+(b[1]-a[1])*w,a[2]+(b[2]-a[2])*w,a[3]+(b[3]-a[3])*w]};
+  const yA=T3CLOSED.has(sh)?spin:.55*Math.sin(spin),yB=T3CLOSED.has(sh2)?spin:.55*Math.sin(spin),ymw=sm(mt);
+  const yaw=yA+(yB-yA)*ymw,tl=P.t3Tilt*Math.PI/180,cy=Math.cos(yaw),sy=Math.sin(yaw),ct=Math.cos(tl),st=Math.sin(tl);
   const D=2.4+(100-P.t3Persp)/100*10,X0=W/2,Y0=H/2;
   const proj=(q)=>{const x1=q[0]*cy+q[2]*sy,z1=-q[0]*sy+q[2]*cy,y2=q[1]*ct-z1*st,z2=q[1]*st+z1*ct,s=D/(D+z2);return[X0+x1*R*s,Y0+y2*R*s,z2,s]};
   const pts=[],slots=closed?cols:cols+1;let zmin=Infinity,zmax=-Infinity;
   for(let r=0;r<rows;r++){const v=rows>1?r/(rows-1):.5;
     for(let k=0;k<slots;k++){let u=(k+frac)/cols;if(closed)u%=1;else if(u>1)continue;
       const ci=closed?(n<=cols?((k-whole)%n+n)%n:((r*cols+((k-whole)%cols+cols)%cols)%n)):(((k-whole)%n)+n)%n,ch=txt[ci];if(ch===' ')continue;
-      const q=t3Point(sh,u,v,P.t3Amp,ph,asp),a=proj(q);let ang=0;
-      if(P.t3Follow){const du=.5/cols,b=proj(t3Point(sh,closed?(u+du)%1:Math.min(1,u+du),v,P.t3Amp,ph,asp)),c0=proj(t3Point(sh,closed?(u-du+1)%1:Math.max(0,u-du),v,P.t3Amp,ph,asp));ang=Math.atan2(b[1]-c0[1],b[0]-c0[0]);if(ang>Math.PI/2)ang-=Math.PI;else if(ang<-Math.PI/2)ang+=Math.PI}
+      const q=PT(u,v),a=proj(q);let ang=0;
+      if(P.t3Follow){const du=.5/cols,b=proj(PT(closed?(u+du)%1:Math.min(1,u+du),v)),c0=proj(PT(closed?(u-du+1)%1:Math.max(0,u-du),v));ang=Math.atan2(b[1]-c0[1],b[0]-c0[0]);if(ang>Math.PI/2)ang-=Math.PI;else if(ang<-Math.PI/2)ang+=Math.PI}
       pts.push([a[0],a[1],a[2],a[3]*q[3],ang,ch]);if(a[2]<zmin)zmin=a[2];if(a[2]>zmax)zmax=a[2]}}
   pts.sort((A,B)=>B[2]-A[2]);
   const base=P.t3Size*W/1080,c1=hexRGB(P.t3c1),c2=hexRGB(P.t3c2),zs=Math.max(1e-6,zmax-zmin),fd=P.t3Fade/100;
