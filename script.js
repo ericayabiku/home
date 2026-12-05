@@ -545,7 +545,7 @@ document.addEventListener("DOMContentLoaded", () => {
             body.classList.toggle("past-glass", current > 0);
             body.classList.toggle("on-lab", target.id === "ascii-lab");
         });
-    }, { threshold: 0.55 });
+    }, { rootMargin: "-50% 0px -50% 0px" });   /* a seção que cruza o meio da tela (funciona também nas seções compridas) */
     sections.forEach(s => io.observe(s));
 
     /* teclado: setas / PageUp / PageDown pulam de seção */

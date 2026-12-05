@@ -56,7 +56,7 @@
     --accent: #D2563C;
     --btn-bg: #1F2A30;
     --btn-text: #EEF3F5;
-    --header-bg: rgba(238, 243, 245, 0.62);
+    --header-bg: rgba(238, 243, 245, 0.95);
     --shadow: rgba(31, 42, 48, 0.22);
 
     --font: 'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif;
@@ -79,7 +79,7 @@ body.dark-theme {
     --accent: #B79CFF;
     --btn-bg: #ECEAF6;
     --btn-text: #07070F;
-    --header-bg: rgba(7, 7, 15, 0.45);
+    --header-bg: rgba(7, 7, 15, 0.92);
     --shadow: rgba(0, 0, 0, 0.55);
 }
 
@@ -813,7 +813,7 @@ body.home { height: auto; min-height: 100svh; overflow: visible; overflow-x: hid
 
 /* cabeçalho fixo por cima de tudo; ganha fundo depois do vidro */
 body.home header { position: fixed; top: 0; left: 0; right: 0; transition: background 0.4s ease; }
-body.home.past-glass header {
+body.home header {
     background: var(--header-bg);
     backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
 }
@@ -827,7 +827,21 @@ body.home.past-glass header {
     padding: calc(var(--hh) + 24px) 0 48px;
 }
 
-/* ---------- 1. Vidro ---------- */
+/* ---------- 1. Abertura (nome e função) ---------- */
+.snap-intro { padding: 0; overflow: hidden; align-items: center; text-align: center; }
+.intro { padding: 0 var(--pad); }
+.intro-name {
+    font-size: clamp(3.2rem, 11vw, 9rem);
+    font-weight: 500; letter-spacing: -0.045em; line-height: 0.92;
+    color: var(--text);
+}
+.intro-role {
+    margin-top: 18px;
+    font-size: clamp(0.8rem, 1.4vw, 1rem); letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--text-2);
+}
+
+/* ---------- 1. Vidro (antigo, não usado mais) ---------- */
 .snap-glass { padding: 0; overflow: hidden; }
 .snap-glass .glass { position: absolute; inset: 0; z-index: 0; }
 body.home .snap-glass .home-line { position: absolute; left: var(--pad); bottom: 22px; z-index: 5; }
@@ -921,7 +935,7 @@ body.home .snap-glass .home-line { position: absolute; left: var(--pad); bottom:
 .home-contact .contact-list { grid-column: 3 / 5; }
 .snap-contact .foot { border-top: 1px solid var(--line); }
 
-body.home.on-lab header { background: rgba(11, 11, 12, 0.6); }
+body.home.on-lab header { background: rgba(11, 11, 12, 0.94); }
 body.home.on-lab header .logo, body.home.on-lab header .chip { color: #E8E8E8; }
 
 /* ---------- Celular ---------- */
